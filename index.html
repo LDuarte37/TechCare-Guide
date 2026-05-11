@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCare Guide</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div class="logo-text">
+          <span class="main-logo">TechCare</span>
+          <span class="sub-logo">Guide</span>
+        </div>
+      </div>
+      <button class="nav-btn" onclick="startDiagnosis()">Diagnosticar</button>
+    </nav>
+
+    <section class="hero">
+      <span class="badge">Tecnología Preventiva Inteligente</span>
+
+      <h1>TechCare Guide</h1>
+
+      <p>
+        Plataforma digital especializada en diagnóstico, monitoreo y
+        mantenimiento preventivo para laptops y PCs.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <h3>98%</h3>
+          <p>Precisión</p>
+        </div>
+
+        <div>
+          <h3>120+</h3>
+          <p>Diagnósticos</p>
+        </div>
+
+        <div>
+          <h3>24/7</h3>
+          <p>Disponibilidad</p>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <button onclick="startDiagnosis()">Iniciar Diagnóstico</button>
+        <button class="secondary" onclick="showGuides()">Ver Guías</button>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="card metric-card">
+        <span class="metric-icon">🟢</span>
+        <h3>Estado General</h3>
+        <p id="status">Óptimo</p>
+      </div>
+
+      <div class="card metric-card">
+        <span class="metric-icon">🌡️</span>
+        <h3>Temperatura</h3>
+        <p id="temp">42°C</p>
+      </div>
+
+      <div class="card metric-card">
+        <span class="metric-icon">⚡</span>
+        <h3>Rendimiento</h3>
+        <p id="performance">89%</p>
+      </div>
+    </section>
+
+    <section id="diagnostic-container"></section>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
