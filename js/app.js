@@ -126,13 +126,13 @@ function idleHeat() {
   updateDashboard("Alerta", "74°C", "66%");
   showResult(
     "Posible acumulación de polvo o ventilación obstruida.",
-    "cooling",
+    "idleheat",
   );
 }
 
 function heavyHeat() {
   updateDashboard("Crítico", "82°C", "52%");
-  showResult("Revisar pasta térmica y sistema de enfriamiento.", "cooling");
+  showResult("Revisar pasta térmica y sistema de enfriamiento.", "heavyheat");
 }
 
 /* RUIDO */
@@ -293,14 +293,72 @@ function showSpecialGuide() {
             `;
       break;
 
-    case "cooling":
+    case "idleheat":
       guideContent = `
-                <h3>Guía de Enfriamiento</h3>
-                <p>• Limpia rejillas de ventilación</p>
-                <p>• Usa aire comprimido</p>
-                <p>• Coloca el equipo sobre superficie firme</p>
-                <p>• Considera cambiar pasta térmica</p>
-            `;
+    <h2>🌡️ Sobrecalentamiento en reposo</h2>
+
+    <div class="guide-step">
+        <h3>Paso 1</h3>
+        <p>Apaga completamente la laptop y desconéctala de la corriente.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 2</h3>
+        <p>Limpia las rejillas de ventilación usando aire comprimido.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 3</h3>
+        <p>Evita usar la laptop sobre camas o superficies blandas.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 4</h3>
+        <p>Revisa programas activos en segundo plano desde el Administrador de tareas.</p>
+    </div>
+
+    <div class="guide-warning">
+        ⚠️ No bloquees las salidas de aire del equipo.
+    </div>
+
+    <div class="guide-result">
+        ✅ La temperatura debería estabilizarse durante el uso normal.
+    </div>
+`;
+      break;
+
+    case "heavyheat":
+      guideContent = `
+    <h2>🔥 Sobrecalentamiento bajo carga</h2>
+
+    <div class="guide-step">
+        <h3>Paso 1</h3>
+        <p>Cierra aplicaciones pesadas o videojuegos innecesarios.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 2</h3>
+        <p>Verifica el uso de CPU y RAM desde el Administrador de tareas.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 3</h3>
+        <p>Limpia ventiladores y ventilas del sistema.</p>
+    </div>
+
+    <div class="guide-step">
+        <h3>Paso 4</h3>
+        <p>Considera reemplazar la pasta térmica o usar una base de enfriamiento.</p>
+    </div>
+
+    <div class="guide-warning">
+        ⚠️ El calor excesivo puede reducir la vida útil del procesador.
+    </div>
+
+    <div class="guide-result">
+        ✅ El sistema debería mantener temperaturas más estables.
+    </div>
+`;
       break;
 
     case "hardware":

@@ -169,6 +169,8 @@ body {
   transition: 0.35s;
   animation: fadeIn 0.5s ease;
   position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .card::after {
@@ -215,6 +217,27 @@ body {
 .card button:hover {
   transform: scale(1.05);
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.card::-webkit-scrollbar,
+.modal-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.card::-webkit-scrollbar-track,
+.modal-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card::-webkit-scrollbar-thumb,
+.modal-wrapper::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 10px;
+}
+
+.card::-webkit-scrollbar-thumb:hover,
+.modal-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
 }
 
 /* GUIDES */
@@ -288,6 +311,9 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding-right: 8px;
 }
 
 #diagnostic-container button {
@@ -360,4 +386,33 @@ body {
   font-size: 2rem;
   font-weight: bold;
   color: #38bdf8;
+}
+
+.guide-step {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 4px solid #38bdf8;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.guide-step h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.guide-warning {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.guide-result {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 14px;
 }
